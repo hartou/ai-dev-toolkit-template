@@ -1,0 +1,28 @@
+{
+  "name": "jointjs-rag-system",
+  "version": "1.0.0",
+  "description": "Local RAG system for JointJS tutorials",
+  "type": "module",
+  "main": "src/rag.js",
+  "scripts": {
+    "setup": "node src/setup.js",
+    "index": "node src/indexer.js",
+    "query": "node src/query.js",
+    "server": "node src/server.js",
+    "file-manager": "node file-manager-server.js",
+    "control-panel": "node app-control-server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.6.0",
+    "cheerio": "^1.0.0-rc.12",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "marked": "^9.1.6",
+    "multer": "^2.0.2",
+    "openai": "^4.20.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

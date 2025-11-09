@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "rag-knowledge": {
+      "command": "node",
+      "args": ["/workspaces/devosapi/mcp-rag-server/mcp-rag-server.js"],
+      "cwd": "/workspaces/devosapi/mcp-rag-server",
+      "env": {
+        "NODE_ENV": "development",
+        "RAG_DB_PATH": "/workspaces/devosapi/rag-system/db/rag.db"
+      }
+    }
+  }
+}

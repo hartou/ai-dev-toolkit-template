@@ -1,0 +1,41 @@
+{
+  "template": {
+    "name": "AI Development Toolkit",
+    "version": "1.0.0",
+    "description": "Complete AI-enhanced development environment",
+    "author": "AI Dev Toolkit Team"
+  },
+  "components": {
+    "rag-system": {
+      "enabled": true,
+      "port": 3001,
+      "description": "Local semantic search system"
+    },
+    "mcp-server": {
+      "enabled": true, 
+      "port": 3002,
+      "description": "Model Context Protocol server for AI agents"
+    },
+    "file-manager": {
+      "enabled": true,
+      "port": 3003,
+      "description": "Documentation upload and management"
+    },
+    "control-panel": {
+      "enabled": true,
+      "port": 3004,
+      "description": "Visual service management dashboard"
+    }
+  },
+  "deployment": {
+    "autoDetectProject": true,
+    "autoIndexDocs": true,
+    "createVSCodeIntegration": true,
+    "generateUsageGuide": true
+  },
+  "compatibility": {
+    "nodejs": ">=18.0.0",
+    "platforms": ["linux", "macos", "windows"],
+    "projectTypes": ["nodejs", "python", "rust", "go", "generic"]
+  }
+}

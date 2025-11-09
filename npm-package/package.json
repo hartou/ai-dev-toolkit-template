@@ -1,0 +1,44 @@
+{
+  "name": "ai-dev-toolkit",
+  "version": "1.0.0",
+  "description": "Complete AI development ecosystem for any project",
+  "keywords": ["ai", "development", "toolkit", "rag", "mcp", "semantic-search", "documentation"],
+  "author": "AI Dev Toolkit Team",
+  "license": "MIT",
+  "homepage": "https://github.com/hartou/ai-dev-toolkit-template",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hartou/ai-dev-toolkit-template.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hartou/ai-dev-toolkit-template/issues"
+  },
+  "type": "module",
+  "bin": {
+    "ai-dev-toolkit": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "templates/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "echo \"CLI tests not implemented yet\"",
+    "prepare": "node lib/prepare-templates.js"
+  },
+  "dependencies": {
+    "commander": "^11.1.0",
+    "chalk": "^5.3.0",
+    "ora": "^7.0.1",
+    "inquirer": "^9.2.0",
+    "fs-extra": "^11.1.1",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0"
+  }
+}

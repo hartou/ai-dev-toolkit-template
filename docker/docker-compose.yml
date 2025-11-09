@@ -1,0 +1,138 @@
+version: '3.8'
+
+services:
+  # RAG System - Semantic Search
+  rag-system:
+    build:
+      context: ../core/rag-system
+      dockerfile: Dockerfile
+    ports:
+      - "${RAG_PORT:-3001}:3000"
+    volumes:
+      - ./data/rag-docs:/app/docs-reference
+      - ./data/rag-db:/app/database
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_PATH=/app/database/embeddings.db
+      - DOCS_PATH=/app/docs-reference
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # MCP Server - AI Agent Integration  
+  mcp-server:
+    build:
+      context: ../core/mcp-server
+      dockerfile: Dockerfile
+    ports:
+      - "${MCP_PORT:-3002}:3000"
+    volumes:
+      - ./data/rag-db:/app/database
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - RAG_DB_PATH=/app/database/embeddings.db
+    restart: unless-stopped
+    depends_on:
+      - rag-system
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # File Manager - Documentation Upload
+  file-manager:
+    build:
+      context: ../core/file-manager
+      dockerfile: Dockerfile
+    ports:
+      - "${FILE_MANAGER_PORT:-3003}:3000"
+    volumes:
+      - ./data/rag-docs:/app/docs-reference
+      - ./data/uploads:/app/uploads
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DOCS_PATH=/app/docs-reference
+      - UPLOADS_PATH=/app/uploads
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Control Panel - Service Management
+  control-panel:
+    build:
+      context: ../core/control-panel
+      dockerfile: Dockerfile
+    ports:
+      - "${CONTROL_PANEL_PORT:-3004}:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - RAG_URL=http://rag-system:3000
+      - MCP_URL=http://mcp-server:3000
+      - FILE_MANAGER_URL=http://file-manager:3000
+    restart: unless-stopped
+    depends_on:
+      - rag-system
+      - mcp-server
+      - file-manager
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Nginx Reverse Proxy (Optional)
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./ssl:/etc/nginx/ssl
+    depends_on:
+      - rag-system
+      - mcp-server
+      - file-manager
+      - control-panel
+    restart: unless-stopped
+    profiles:
+      - production
+
+volumes:
+  # Persistent data volumes
+  rag-docs:
+    driver: local
+    driver_opts:
+      type: none
+      device: ${PWD}/data/rag-docs
+      o: bind
+  
+  rag-db:
+    driver: local
+    driver_opts:
+      type: none
+      device: ${PWD}/data/rag-db
+      o: bind
+      
+  uploads:
+    driver: local
+    driver_opts:
+      type: none
+      device: ${PWD}/data/uploads
+      o: bind
+
+networks:
+  default:
+    name: ai-dev-toolkit
+    driver: bridge
